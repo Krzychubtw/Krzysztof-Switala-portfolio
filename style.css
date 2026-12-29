@@ -1,0 +1,434 @@
+/* Ustawienia globalne */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Użycie czcionki Montserrat, która jest bliska stylistycznie do tej na obrazku */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #0C0C0C; /* Czarne tło */
+    color: #E3E3E3; /* Biały kolor tekstu */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Nawigacja (Menu - Scrollovane) --- */
+
+.header {
+    margin-top: 10px; 
+    margin-left: 15px; 
+    margin-bottom: 50px;
+    z-index: 10;
+}
+
+.nav-list {
+    list-style: none; 
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.nav-item a {
+    color: inherit; 
+    text-decoration: none; 
+    font-size: 38px; 
+    font-weight: 700; 
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.nav-item a:hover {
+    opacity: 0.8;
+}
+
+/* --- Sekcja Hero (Centralny tekst + Animacja) --- */
+
+.hero {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+}
+
+/* KONTENER FLEXBOX dla animacji i tekstu */
+.hero-display {
+    display: flex; 
+    align-items: center; 
+    gap: 80px; 
+    padding-bottom: 50px; 
+}
+
+/* Ustawienia dla bloku tekstu */
+.hero-content {
+    text-align: left; 
+}
+
+.hero-title {
+    font-size: 50px; 
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.hero-name {
+    font-size: 16px;
+    color: #a0a0a0; 
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.hero-slogan {
+    font-size: 16px;
+    color: #a0a0a0;
+    font-weight: 400;
+}
+
+/* --- Sekcja Projekty (Interaktywna lista – docelowy układ) --- */
+
+.projekty-section {
+    text-align: left;
+    padding: 50px 10%;
+    padding-bottom: 120px;
+}
+
+.projekty-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.projekty-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: #a0a0a0;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Kontener z pionową linią po prawej */
+.projects-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 80px auto 0 auto;
+}
+
+/* pionowa linia jak na zrzucie */
+.projects-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* wspólny rząd dla opisu (lewo) + nazw (prawo) */
+.project-item {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;   /* nazwy przy prawej krawędzi */
+    padding: 32px 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* nazwy projektów w kolumnie przy prawej krawędzi */
+.project-name {
+    font-size: 40px;
+    font-weight: 700;
+    min-width: 260px;
+    text-align: right;
+    padding-right: 24px;          /* odstęp od pionowej linii */
+    transition: color 0.3s ease;
+    z-index: 1;
+}
+
+/* opis – linia tekstu po lewej */
+.project-description {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 60%;
+    font-size: 26px;
+    font-style: italic;
+    color: #f1f1f1;
+    text-decoration: underline;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+/* opis pokazuje się po najechaniu */
+.project-item:hover .project-description {
+    opacity: 0.5;
+}
+
+.project-item:hover .project-name {
+    opacity: 0;
+}
+/* -------------------------------------- */
+/* --- KLASY DLA PUSTYCH PRZESTRZENI ( SPACERÓW ) --- */
+/* -------------------------------------- */
+
+.spacer {
+    width: 100%;
+    background-color: transparent; 
+}
+
+.spacer.small {
+    height: 50px; 
+}
+
+.spacer.medium {
+    height: 100px; 
+}
+
+.spacer.large {
+    height: 150px; 
+}
+
+.footer {
+    padding: 80px 10%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    background-color: #0C0C0C;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-left p {
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #E3E3E3;
+}
+
+.footer-right h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.footer-right p {
+    font-size: 13px;
+    color: #a0a0a0;
+    max-width: 420px;
+}
+
+/* wspólne dla linków w stopce */
+.footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #E3E3E3;
+    transition: color 0.25s ease;
+}
+
+.footer-icon {
+    font-size: 18px;
+}
+
+/* LinkedIn – na hover niebieski */
+.footer-linkedin:hover {
+    color: #0A66C2;   /* kolor LinkedIna */
+    text-decoration: underline;
+}
+
+/* Mail – na hover czerwony */
+.footer-mail:hover {
+    color: #FF3B3B;
+    text-decoration: underline;
+}
+
+/* --- Podświetlenie aktywnej strony w nawigacji --- */
+
+.nav-item a.active {
+    opacity: 0.8;
+}
+
+/* --- Sekcja "Modele" (Hero na podstronie) --- */
+
+.modele-hero {
+    padding: 60px 10% 0 10%;
+}
+
+.modele-hero-title {
+    font-size: 50px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.modele-hero-subtitle {
+    font-size: 16px;
+    color: #a0a0a0;
+    font-weight: 400;
+    max-width: 520px;
+    line-height: 1.6;
+}
+
+/* --- Lista modeli (Akordeon) --- */
+
+.modele-section {
+    padding: 60px 10% 120px 10%;
+}
+
+.models-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.model-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.model-header {
+    width: 100%;
+    background: none;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.model-title {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    transition: opacity 0.3s ease;
+}
+
+.model-header:hover .model-title {
+    opacity: 0.8;
+}
+
+.model-toggle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.model-toggle::before,
+.model-toggle::after {
+    content: "";
+    position: absolute;
+    background-color: #E3E3E3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s ease;
+}
+
+.model-toggle::before {
+    width: 20px;
+    height: 1px;
+}
+
+.model-toggle::after {
+    width: 1px;
+    height: 20px;
+}
+
+.model-item.active .model-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+}
+
+/* Rozwijany panel */
+.model-panel {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.45s ease, opacity 0.35s ease, padding-bottom 0.45s ease;
+}
+
+.model-item.active .model-panel,
+.model-item:hover .model-panel {
+    max-height: 900px;
+    opacity: 1;
+    padding-bottom: 44px;
+}
+
+.model-panel-inner {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.model-images {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 340px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.model-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #161616;
+    flex-shrink: 0;
+}
+
+.model-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.model-info {
+    flex: 1;
+    min-width: 240px;
+    padding-top: 4px;
+}
+
+.model-meta {
+    font-size: 13px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+}
+
+.model-description {
+    font-size: 16px;
+    color: #E3E3E3;
+    line-height: 1.7;
+    max-width: 560px;
+}
+
+@media (max-width: 700px) {
+    .model-title {
+        font-size: 24px;
+    }
+
+    .model-panel-inner {
+        gap: 24px;
+    }
+
+    .model-images {
+        width: 100%;
+    }
+}
